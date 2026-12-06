@@ -2,7 +2,7 @@
 
 **Your models, on your hardware.** Run local models on your own GPU without the command line.
 
-AZYL.inference installs and runs [Ollama](https://ollama.com) for you, loads models when they're asked for and lets them go when they're not, and puts every setting that matters on one page, with a friendly face on whatever is running. Models you keep as GGUF files in a folder can run on llama.cpp's own server instead. It's one small Rust program (about 12 MB) with its web app built in, opened as its own window, in the same look as [azyl.ai](https://azyl.ai).
+AZYL.inference installs and runs [Ollama](https://ollama.com) for you, loads models when they're asked for and lets them go when they're not, and puts every setting that matters on one page, with a friendly face on whatever is running. Models you keep as GGUF files in a folder can run on llama.cpp's own server instead. It's one small Rust program (about 13 MB) with its web app built in, opened as its own window, in the same look as [azyl.ai](https://azyl.ai).
 
 ![The AZYL.inference engine page: the pixel mascot beside "vesper is working", with tiles for the engine status, its address, the loaded model and VRAM, and the loaded model with its Unload button](docs/status-working.webp)
 
@@ -15,11 +15,13 @@ More at **[azyl.ai/inference](https://azyl.ai/inference/)**.
 - **Concurrency and context, on a page.** Parallel requests per model, models in memory at once, default context window (4K to 256K), how long idle models stay loaded, flash attention, context cache precision, queue size. Save, and it restarts the engine for you.
 - **Settings stored in the model.** Context window, sampling and system prompt are saved into the model, so every app gets them, including apps on the OpenAI-compatible endpoint, which can't ask for a context size themselves. Make a named copy for each agent, or rename a model; no files are duplicated.
 - **Bring your models.** Import the GGUFs LM Studio downloaded (vision projectors included, keeping the sampling each file recommends), any GGUF file, or pull from the Ollama library and Hugging Face. Search Hugging Face from the app and see, before you download, whether each quantization fits your GPU.
-- **More than one engine.** A second engine runs a model too big for the GPU, with its experts in RAM, and llama.cpp's own server runs any GGUF from a folder, with a model's memory shown as VRAM, RAM and SSD. All of them sit behind one OpenAI-compatible address that sends each request to the engine that runs its model.
+- **More than one engine.** A second engine runs a model too big for the GPU, with its experts in RAM, llama.cpp's own server runs any GGUF from a folder, with a model's memory shown as VRAM, RAM and SSD, and [Strata](https://github.com/Niko1221/Strata) runs the big models that are fast on a consumer card (Qwen4-35B-A3B and others), with every one of its launch options as controls on the model's page. AZYL.inference orchestrates them: they take turns on the GPU, and all of them sit behind one OpenAI-compatible address that sends each request to the engine that runs its model.
+- **Set the engines up from the app.** On a computer with nothing installed, one click installs Strata or llama.cpp, after showing exactly what it will download, from where, and what it will run. Strata knows your own model files too: pick them with a file chooser and it says which model they are.
+- **One folder for every model.** Choose a Models folder and each engine reads from it or downloads into it; a move shows its plan first, copies, checks every file and only then removes the original.
 - **Benchmark and tuning.** A model's page times how fast it reads a long prompt and writes a reply as it's set up now, and one button tries a few settings on your hardware and offers the fastest.
 - **A request log.** Who asked which model, how long it waited and how fast the reply came. Facts only: never a prompt or a reply.
-- **Chat** with any model to try it, with thinking shown, tokens per second, files and pictures, memory through AZYL.memory and, if you turn it on, web search.
-- **In the terminal.** `azyl` is the same app as a full-screen terminal client, for a machine with no desktop or an SSH session.
+- **Chat** with any model to try it, with thinking shown, tokens per second, files and pictures, memory through AZYL.memory and, if you turn it on, web search. A **Memory** page beside it shows what AZYL.memory holds: claims and records, what waits for your review, and a search.
+- **In the terminal.** `azyl` is the same app as a full-screen terminal client, with every engine, for a machine with no desktop or an SSH session.
 - **From your phone.** One switch publishes it privately on your tailnet with Tailscale. Only your Tailscale account gets in, with no password and nothing open to the internet. There's an Android app.
 - **A status page to leave open.** The AZYL dot sleeps when nothing's loaded, raises its shield while a model loads, waits with big eyes when one is ready and gets busy while it generates. Live VRAM, RAM and GPU load are right underneath.
 
