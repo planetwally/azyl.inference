@@ -14,6 +14,7 @@ More at **[azyl.ai/products/inference](https://azyl.ai/products/inference/)**.
 
 - **Choose your engines.** On a new computer, llama.cpp is set up in one click, from its official GitHub release for your card, checked against GitHub's SHA-256, into your home folder with no admin password. Tick any other engine then or later; switch one off and it simply leaves the app. Each shows what it will download and run before it does.
 - **Mission control.** A live map of AZYL.inference, its engines and their models: which are loaded, which are being asked and by which app, and how fast each is writing; below it, requests, tokens, model loads and your GPU over a day, a week or a month.
+- **One page for every model.** Whichever engine runs it, a model is set up, benchmarked, renamed and removed the same way, with its settings in the same places.
 - **Dynamic loading.** A model loads when an app asks for it and unloads once it's idle. Keep one loaded, preload the ones you need, or load and unload by hand.
 - **Models from Hugging Face.** Search from the app, see before you download whether each quantization fits your GPU, and download it straight into your models folder, checked and resumable. A GGUF you already have is linked in, not copied; with Ollama on, its library and imports work too.
 - **Concurrency and context, on a page** (Ollama). Parallel requests per model, models in memory at once, default context window (4K to 256K), how long idle models stay loaded, flash attention, context cache precision, queue size. Save, and it restarts the engine for you.
