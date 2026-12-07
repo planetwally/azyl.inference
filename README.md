@@ -2,11 +2,11 @@
 
 **Your models, on your hardware.** Run local models on your own GPU without the command line.
 
-AZYL.inference runs GGUF models on [llama.cpp](https://github.com/ggml-org/llama.cpp), which it sets up for you, loads them when they're asked for and lets them go when they're not, and puts every setting that matters on one page, with a friendly face on whatever is running. [Ollama](https://ollama.com), [Strata](https://github.com/Niko1221/Strata) and other engines are optional, added from the app when you want them. It's one small Rust program (about 13 MB) with its web app built in, opened as its own window, in the same look as [azyl.ai](https://azyl.ai).
+AZYL.inference runs GGUF models on [llama.cpp](https://github.com/ggml-org/llama.cpp), which it sets up for you, loads them when they're asked for and lets them go when they're not, and puts every setting that matters on one page, with a friendly face on whatever is running. [Ollama](https://ollama.com), [Strata](https://github.com/Niko1221/Strata) and other engines are optional, added from the app when you want them. It's one small Rust program (about 14 MB) with its web app built in, opened as its own window, in the same look as [azyl.ai](https://azyl.ai).
 
 ![The AZYL.inference engine page: the pixel mascot beside "vesper is working", with tiles for the engine status, its address, the loaded model and VRAM, and the loaded model with its Unload button](docs/status-working.webp)
 
-More at **[azyl.ai/inference](https://azyl.ai/inference/)**.
+More at **[azyl.ai/products/inference](https://azyl.ai/products/inference/)**.
 
 ## What it does
 
