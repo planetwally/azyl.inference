@@ -2,7 +2,7 @@
 
 **Your models, on your hardware.** Run local models on your own GPU without the command line.
 
-AZYL.inference installs and runs [Ollama](https://ollama.com) for you, loads models when they're asked for and lets them go when they're not, and puts every setting that matters on one page, with a friendly face on whatever is running. Models you keep as GGUF files in a folder can run on llama.cpp's own server instead. It's one small Rust program (about 13 MB) with its web app built in, opened as its own window, in the same look as [azyl.ai](https://azyl.ai).
+AZYL.inference runs GGUF models on [llama.cpp](https://github.com/ggml-org/llama.cpp), which it sets up for you, loads them when they're asked for and lets them go when they're not, and puts every setting that matters on one page, with a friendly face on whatever is running. [Ollama](https://ollama.com), [Strata](https://github.com/Niko1221/Strata) and other engines are optional, added from the app when you want them. It's one small Rust program (about 13 MB) with its web app built in, opened as its own window, in the same look as [azyl.ai](https://azyl.ai).
 
 ![The AZYL.inference engine page: the pixel mascot beside "vesper is working", with tiles for the engine status, its address, the loaded model and VRAM, and the loaded model with its Unload button](docs/status-working.webp)
 
@@ -10,13 +10,15 @@ More at **[azyl.ai/inference](https://azyl.ai/inference/)**.
 
 ## What it does
 
-- **Ollama without the terminal.** One click installs Ollama from its official GitHub release (with the ROCm libraries for AMD cards) into your home folder, no admin password. AZYL starts it, stops it, updates it and restarts it after a crash. Downloads are checked against GitHub's published SHA-256.
-- **Dynamic loading.** A model loads when an app asks for it and unloads once it's idle. Keep one loaded, preload the ones you need when the engine starts, or load and unload by hand.
-- **Concurrency and context, on a page.** Parallel requests per model, models in memory at once, default context window (4K to 256K), how long idle models stay loaded, flash attention, context cache precision, queue size. Save, and it restarts the engine for you.
-- **Settings stored in the model.** Context window, sampling and system prompt are saved into the model, so every app gets them, including apps on the OpenAI-compatible endpoint, which can't ask for a context size themselves. Make a named copy for each agent, or rename a model; no files are duplicated.
-- **Bring your models.** Import the GGUFs LM Studio downloaded (vision projectors included, keeping the sampling each file recommends), any GGUF file, or pull from the Ollama library and Hugging Face. Search Hugging Face from the app and see, before you download, whether each quantization fits your GPU.
-- **More than one engine.** A second engine runs a model too big for the GPU, with its experts in RAM, llama.cpp's own server runs any GGUF from a folder, with a model's memory shown as VRAM, RAM and SSD, and [Strata](https://github.com/Niko1221/Strata) runs large models such as Qwen4-35B-A3B, with every one of its launch options as controls on the model's page. AZYL.inference orchestrates them: they take turns on the GPU, and all of them sit behind one OpenAI-compatible address that sends each request to the engine that runs its model.
-- **Set the engines up from the app.** On a computer with nothing installed, one click installs Strata or llama.cpp, after showing exactly what it will download, from where, and what it will run. Strata knows your own model files too: pick them with a file chooser and it says which model they are.
+![Mission control: AZYL.agents and Codex CLI asking a model through AZYL.inference, which runs it on llama.cpp at 79 tokens a second, with the other models and a second engine asleep beside it](docs/mission-control.webp)
+
+- **Choose your engines.** On a new computer, llama.cpp is set up in one click, from its official GitHub release for your card, checked against GitHub's SHA-256, into your home folder with no admin password. Tick any other engine then or later; switch one off and it simply leaves the app. Each shows what it will download and run before it does.
+- **Mission control.** A live map of AZYL.inference, its engines and their models: which are loaded, which are being asked and by which app, and how fast each is writing; below it, requests, tokens, model loads and your GPU over a day, a week or a month.
+- **Dynamic loading.** A model loads when an app asks for it and unloads once it's idle. Keep one loaded, preload the ones you need, or load and unload by hand.
+- **Models from Hugging Face.** Search from the app, see before you download whether each quantization fits your GPU, and download it straight into your models folder, checked and resumable. A GGUF you already have is linked in, not copied; with Ollama on, its library and imports work too.
+- **Concurrency and context, on a page** (Ollama). Parallel requests per model, models in memory at once, default context window (4K to 256K), how long idle models stay loaded, flash attention, context cache precision, queue size. Save, and it restarts the engine for you.
+- **Settings stored in the model** (Ollama). Context window, sampling and system prompt are saved into the model, so every app gets them, including apps on the OpenAI-compatible endpoint, which can't ask for a context size themselves. Make a named copy for each agent, or rename a model; no files are duplicated.
+- **More than one engine.** llama.cpp runs any GGUF from your folder, with a model's memory shown as VRAM, RAM and SSD; Strata runs large models such as Qwen4-35B-A3B, with every one of its launch options on the model's page; an optional engine runs a model too big for the GPU, with its experts in RAM. AZYL.inference orchestrates them: they take turns on the GPU, and all of them sit behind one OpenAI-compatible address that sends each request to the engine that runs its model.
 - **One folder for every model.** Choose a Models folder and each engine reads from it or downloads into it; a move shows its plan first, copies, checks every file and only then removes the original.
 - **Benchmark and tuning.** A model's page times how fast it reads a long prompt and writes a reply as it's set up now, and one button tries a few settings on your hardware and offers the fastest.
 - **A request log.** Who asked which model, how long it waited and how fast the reply came. Facts only: never a prompt or a reply.
@@ -45,9 +47,9 @@ cd azyl-inference-*-linux-x86_64
 ./install.sh --at-login     # or ./install.sh to start it only when you open it
 ```
 
-That adds **AZYL Inference** to your app menu, the `azyl-inference` command (`azyl-inference` opens it, and `azyl-inference start | stop | restart | status | logs` manage the server) and `azyl`, the terminal client. On first run it offers to install Ollama; if you already run one, choose **Use an Ollama that's already running**.
+That adds **AZYL Inference** to your app menu, the `azyl-inference` command (`azyl-inference` opens it, and `azyl-inference start | stop | restart | status | logs` manage the server) and `azyl`, the terminal client. On first run it asks which engines to set up (llama.cpp is always one of them); if you already run Ollama, choose **Use an Ollama that's already running**.
 
-It runs as your user, in a systemd user service, and listens on `127.0.0.1:8092` only. Settings live in `~/.config/azyl-inference/`, the engines it installs in `~/.local/share/azyl-inference/`, models in `~/.ollama/models` or wherever you keep your GGUF files. `./install.sh --remove` uninstalls it and keeps all of them.
+It runs as your user, in a systemd user service, and listens on `127.0.0.1:8092` only. Settings live in `~/.config/azyl-inference/`, the engines it installs in `~/.local/share/azyl-inference/`, models in `~/Models` (or wherever you keep your GGUF files), and Ollama's in `~/.ollama/models`. `./install.sh --remove` uninstalls it and keeps all of them.
 
 The download contains no source code: the program, the terminal client, the installer and launcher, the Android app, the license and the third-party notices.
 
@@ -59,6 +61,6 @@ Turn on **Engine settings → Remote access** (needs [Tailscale](https://tailsca
 
 AZYL.inference is free for **noncommercial** use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): personal use, research, study, hobby projects, and use by charities, schools and public bodies. You may modify it and share it for those purposes too. **Commercial use, including commercial use of a modified version, needs a separate license**; ask at [wally@azyl.ai](mailto:wally@azyl.ai).
 
-The program includes open-source components under their own licenses, and its web app carries fonts under the SIL Open Font License; see `THIRD-PARTY-NOTICES.txt` in the download. Ollama isn't included; AZYL.inference downloads it from its official release when you ask.
+The program includes open-source components under their own licenses, and its web app carries fonts under the SIL Open Font License; see `THIRD-PARTY-NOTICES.txt` in the download. No engine is included; AZYL.inference downloads each from its official release when you ask.
 
 Copyright (c) 2026 Wally Koscielny · [azyl.ai](https://azyl.ai)
