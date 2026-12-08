@@ -26,7 +26,7 @@ More at **[azyl.ai/products/inference](https://azyl.ai/products/inference/)**.
 - **Benchmark and tuning.** A model's page times how fast it reads a long prompt and writes a reply as it's set up now, and one button tries a few settings on your hardware and offers the fastest.
 - **A request log.** Who asked which model, how long it waited and how fast the reply came. Facts only: never a prompt or a reply.
 - **Chat** with any model, with thinking shown, tokens per second, files and pictures, memory through AZYL.memory and, if you turn it on, web search. Regenerate a reply or edit a message and every version is kept; **projects** group chats that share instructions and files. A **Memory** page beside it shows what AZYL.memory holds: claims and records, what waits for your review, and a search.
-- **The web, pictures included.** With web search on, a model reads pages and PDFs, and one that can see looks at the pictures on them.
+- **The web, pictures included.** With web search on (paste a Tavily or Brave key for a dependable search), a model reads pages and PDFs, and one that can see looks at the pictures on them.
 - **A browser it can use.** A model opens sites, clicks and fills in forms, asking first; watch the tab and take over to sign in. It never reaches your own computer or network.
 - **See what it builds.** Preview an HTML page a model writes, locked in so it can reach nothing; a model that can see may look at its own page and fix it.
 - **Tools in chat.** Let a model list, search, read and write in folders you pick, and use tool servers you add (Model Context Protocol). It asks before it reads or changes anything, from your computer or your phone, and once it has read something of yours it asks before searching the web too.
