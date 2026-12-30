@@ -67,7 +67,9 @@ Turn on **Engine settings → Remote access** (needs [Tailscale](https://tailsca
 
 ## License
 
-AZYL.inference is free for **noncommercial** use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): personal use, research, study, hobby projects, and use by charities, schools and public bodies. You may modify it and share it for those purposes too. **Commercial use, including commercial use of a modified version, needs a separate license**; ask at [wally@azyl.ai](mailto:wally@azyl.ai).
+AZYL.inference is free for **noncommercial** use under the [PolyForm Strict License 1.0.0](LICENSE.md): personal use, research, study, hobby projects, and use by charities, schools and public bodies. **Commercial use, and distributing it, changing it or building on it for any purpose, needs a separate license**; ask at [wally@azyl.ai](mailto:wally@azyl.ai).
+
+Downloads up to version 1.21.0 came with the PolyForm Noncommercial License 1.0.0; those copies keep it.
 
 The program includes open-source components under their own licenses, and its web app carries fonts under the SIL Open Font License; see `THIRD-PARTY-NOTICES.txt` in the download. No engine is included; AZYL.inference downloads each from its official release when you ask.
 

@@ -1,8 +1,8 @@
 # License
 
-AZYL.inference is licensed under the **PolyForm Noncommercial License 1.0.0**, reproduced in full below.
+AZYL.inference is licensed under the **PolyForm Strict License 1.0.0**, reproduced in full below.
 
-In short: you may use, copy and modify it, and share it, for any **noncommercial** purpose: personal use, research, study, hobby projects, and use by charities, schools, public bodies and similar organizations. **Any commercial use, including commercial use of a modified version, needs a separate license from the copyright holder.** Ask at wally@azyl.ai.
+In short: you may use it for any **noncommercial** purpose: personal use, research, study, hobby projects, and use by charities, schools, public bodies and similar organizations. You may not distribute it, change it, or make new works based on it. **Any commercial use, and any distribution, modification or derivative work, needs a separate written license from the copyright holder.** Ask at wally@azyl.ai.
 
 Required Notice: Copyright (c) 2026 Wally Koscielny (https://azyl.ai)
 
@@ -10,9 +10,9 @@ The program also contains open-source components under their own licenses; see T
 
 ---
 
-# PolyForm Noncommercial License 1.0.0
+# PolyForm Strict License 1.0.0
 
-<https://polyformproject.org/licenses/noncommercial/1.0.0>
+<https://polyformproject.org/licenses/strict/1.0.0>
 
 ## Acceptance
 
@@ -20,21 +20,7 @@ In order to get any license under these terms, you must agree to them as both st
 
 ## Copyright License
 
-The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose.  However, you may only distribute the software according to [Distribution License](#distribution-license) and make changes or new works based on the software according to [Changes and New Works License](#changes-and-new-works-license).
-
-## Distribution License
-
-The licensor grants you an additional copyright license to distribute copies of the software.  Your license to distribute covers distributing the software with changes and new works permitted by [Changes and New Works License](#changes-and-new-works-license).
-
-## Notices
-
-You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software.  For example:
-
-> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
-
-## Changes and New Works License
-
-The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose, other than distributing the software or making changes or new works based on the software.
 
 ## Patent License
 
